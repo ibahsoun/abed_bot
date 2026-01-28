@@ -131,6 +131,3 @@ Example log output:
 - Delete `bot_data.db` to recreate fresh database
 - Check file permissions
 
-## License
-
-MIT

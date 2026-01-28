@@ -1,0 +1,4 @@
+0. make it have a button send summary now
+1. make it choose which hour to be the daily
+2. add several countries and modify header to include it 
+3. add gemini as main API and openai as fallback
