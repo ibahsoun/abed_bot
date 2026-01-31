@@ -3,11 +3,28 @@ import yaml
 import logging
 from logging.handlers import RotatingFileHandler
 
+CONFIG_FILE = "config.yaml"
+PROMPTS_FILE = "prompts.yaml"
 # ==================== Configuration ====================
 def load_config():
     """Load configuration from YAML file."""
-    with open("config.yaml", "r", encoding="utf-8") as f:
+    with open(CONFIG_FILE, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+def save_config(cfg):
+    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+        yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False)
+
+def load_prompts():
+    try:
+        with open(PROMPTS_FILE, "r", encoding="utf-8") as f:
+            return yaml.safe_load(f) or {}
+    except FileNotFoundError:
+        return {}
+
+def save_prompts(prompts):
+    with open(PROMPTS_FILE, "w", encoding="utf-8") as f:
+        yaml.safe_dump(prompts, f, allow_unicode=True)
 
 def setup_logging(config):
     """Setup logging with file rotation."""
@@ -45,7 +62,6 @@ def setup_logging(config):
     
     return logger
 
-
 # ==================== Categorizer ====================
 def categorizer(text):
     with open('config.yaml', 'r', encoding="utf-8") as f:
@@ -61,9 +77,10 @@ def categorizer(text):
         for kw in keywords:
             # print(kw)
             if re.search(rf'\b{kw}\b', text, re.IGNORECASE):
-                found_countries.append(country)
+                if country not in found_countries:  # Avoid duplicates
+                    found_countries.append(country)
                 found_keywords.append(kw)
-                break # Move to next country once found
+                # Continue checking other keywords for this country instead of breaking
 
     # Check Regions
     for region, region_items in config['categories']['regions'].items():
@@ -71,9 +88,10 @@ def categorizer(text):
         for kw in keywords:
             # print(kw)
             if re.search(rf'\b{kw}\b', text, re.IGNORECASE):
-                found_regions.append(region)
+                if region not in found_regions:  # Avoid duplicates
+                    found_regions.append(region)
                 found_keywords.append(kw)
-                break
+                # Continue checking other keywords for this region instead of breaking
 
     # Return None if nothing found, else return data
     if not found_countries and not found_regions:

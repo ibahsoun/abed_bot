@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Admin Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>📊 Admin Panel</h2>
+        <a href="/" id="nav-config" class="active">⚙️ Configuration</a>
+        <a href="/prompts" id="nav-prompts">📝 Prompts</a>
+        <a href="/bots" id="nav-bots">🤖 Bots</a>
+        <a href="/rules" id="nav-rules">📜 Message Rules</a>
+    </div>
+
+    <div class="content">
+        <div id="page-config">
+            <h1>⚙️ Bot Configuration</h1>
+
+            <!-- Bot Controls -->
+            <div class="section">
+                <h3>🤖 Bot Controls</h3>
+                <div style="display: flex; gap: 30px; align-items: center; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="bot_enabled_toggle" onchange="toggleBot(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span id="bot_status_text" style="font-size: 14px; font-weight: 500;">Bot Status</span>
+                    </div>
+                    <!-- Reload and Refresh buttons removed: autosave/reload handles configuration changes -->
+                </div>
+            </div>
+
+            <!-- Available Prompts Info -->
+            <div class="section">
+                <h3>� Available Prompt Formats</h3>
+                <p style="color: #94a3b8; font-size: 14px; margin-bottom: 10px;">
+                    These formats are available for your categories. Manage them in the 
+                    <a href="/prompts" style="color: #60a5fa;">Prompts page</a>.
+                </p>
+                <div id="available-prompts" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <!-- Will be populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Telegram Settings -->
+            <div class="section">
+                <h3>Telegram Channels</h3>
+                <label>Source Channel IDs (click ✕ to remove):</label>
+                <div id="source_ids_container" class="keywords"></div>
+                
+                <label>Target Channel ID:</label>
+                <input type="number" id="target_id">
+                <br><br>
+                <button onclick="saveTelegram()">💾 Save Telegram Config</button>
+            </div>
+
+            <!-- Countries -->
+            <div class="section">
+                <h3>Countries</h3>
+                <div id="countries"></div>
+            </div>
+
+            <!-- Regions -->
+            <div class="section">
+                <h3>Regions</h3>
+                <div id="regions"></div>
+            </div>
+
+            <!-- Bots moved to separate page -->
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

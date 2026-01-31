@@ -4,7 +4,7 @@ Telegram bot that generates hourly summaries using OpenAI.
 import os
 import sys
 
-import asyncio, yaml
+import asyncio
 from collections import defaultdict
 
 from utils.database import Database
@@ -44,8 +44,9 @@ openai_client = OpenAIClient(
 
 # Telegram settings
 BOT_TOKEN = config["telegram"]["bot_token"]
-SOURCE_CHANNEL_ID = config["telegram"]["source_channel_id"]
+SOURCE_CHANNEL_IDs = config["telegram"]["source_channel_ids"]
 TARGET_CHANNEL_ID = config["telegram"]["target_channel_id"]
+SCHEDULER = None
 
 
 # ==================== Message Handler ====================
@@ -64,9 +65,28 @@ async def read_channel_messages(update: Update, context: ContextTypes.DEFAULT_TY
         
         logger.info(f"Received post from Channel ID: {channel_id} ({channel_title})")
         
-        # Only process messages from source channel
-        if channel_id != SOURCE_CHANNEL_ID:
-            logger.debug(f"Skipping - not from source channel (expected {SOURCE_CHANNEL_ID})")
+        # Load latest config and respect runtime toggle and channel settings
+        current_cfg = load_config()
+        if not current_cfg.get("runtime", {}).get("bot_enabled", True):
+            logger.debug("Bot disabled in runtime config — skipping message processing")
+            return
+
+        # Determine matching bot profiles for this incoming channel
+        bots_cfg = current_cfg.get('bots')
+        matching_bots = []
+        if bots_cfg:
+            for bname, bcfg in bots_cfg.items():
+                src_ids = bcfg.get('source_channel_ids', [])
+                if channel_id in src_ids:
+                    matching_bots.append(bname)
+        else:
+            # legacy single-bot config
+            legacy_src = current_cfg.get("telegram", {}).get("source_channel_ids", SOURCE_CHANNEL_IDs)
+            if channel_id in legacy_src:
+                matching_bots.append('default')
+
+        if not matching_bots:
+            logger.debug(f"Skipping - not from source channel \n(received:{channel_id} , expected any of configured sources)")
             return
         
         # Extract text
@@ -75,19 +95,51 @@ async def read_channel_messages(update: Update, context: ContextTypes.DEFAULT_TY
         if not text:
             logger.warning("No text found in channel post - skipping")
             return
-        
-        # Categorization Logic
-        countries, regions, keywords = categorizer(text)
 
-        # Save to database 
-        message_id = db.add_message(
-            channel_id=channel_id, 
-            text=text, 
-            countries=countries, 
-            regions=regions, 
-            keywords=keywords
-        )
-        logger.info(f"[INFO] Message saved to DB (ID: {message_id})")
+        # Apply Message Rules (remove/replace) before categorization
+        original_text = text
+        rules = current_cfg.get('rules', {}) or {}
+        # Remove rules: discard message if any remove keyword matches
+        import re
+        for kw in rules.get('remove', []):
+            try:
+                if re.search(rf"\b{re.escape(kw)}\b", text, re.IGNORECASE):
+                    logger.info(f"Message discarded by remove rule: {kw}")
+                    return
+            except re.error:
+                # fallback simple contains
+                if kw in text:
+                    logger.info(f"Message discarded by remove rule (contains): {kw}")
+                    return
+
+        # Replace rules: apply replacements to text
+        replaced_text = text
+        for rule in rules.get('replace', []):
+            match = rule.get('match')
+            repl = rule.get('replace_with', '')
+            if not match:
+                continue
+            try:
+                replaced_text = re.sub(rf"\b{re.escape(match)}\b", repl, replaced_text, flags=re.IGNORECASE)
+            except re.error:
+                replaced_text = replaced_text.replace(match, repl)
+
+        # Categorization should use the replaced text (so summaries reflect replacements)
+        countries, regions, keywords = categorizer(replaced_text)
+
+        # Save to database once per matching bot (so each bot has its own message rows)
+        for bot_name in matching_bots:
+            message_id = db.add_message(
+                channel_id=channel_id,
+                text=replaced_text,
+                countries=countries,
+                regions=regions,
+                keywords=keywords,
+                bot_name=bot_name,
+                original_text=original_text,
+                replaced_text=replaced_text
+            )
+            logger.info(f"[INFO] Message saved to DB for bot '{bot_name}' (ID: {message_id})")
         
         # Forward to target channel
         # try:
@@ -101,14 +153,21 @@ async def read_channel_messages(update: Update, context: ContextTypes.DEFAULT_TY
 
 # ==================== Summary Handler ====================
 async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
-    schedule_type = context.job.data  # 'hourly' or 'daily'
-    try:
-        with open('config.yaml', 'r', encoding='utf-8') as f:
-            config = yaml.safe_load(f)
+    # context.job.data is expected to be a dict: { 'schedule_type': str, 'bot_name': str }
+    job_data = context.job.data if hasattr(context.job, 'data') else context.job.data
+    if isinstance(job_data, dict):
+        schedule_type = job_data.get('schedule_type')
+        bot_name = job_data.get('bot_name')
+    else:
+        schedule_type = job_data
+        bot_name = None
 
-        messages = db.get_messages_for_schedule(schedule_type)
-        if not messages:
-            logger.info(f"No messages to summarize for {schedule_type}")
+    try:
+        config = load_config()
+
+        messages = db.get_messages_for_schedule(schedule_type, bot_name)
+        if not messages or len(messages) < config['settings']['min_messages_to_summarize']:
+            logger.info(f"No messages to summarize for {schedule_type} (bot={bot_name})")
             return
 
         # Merge countries + regions
@@ -117,6 +176,14 @@ async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
             k: v for k, v in all_configs.items()
             if v['enabled'] and v['schedule']['type'] == schedule_type
         }
+
+        # If this job is for a specific bot, restrict entities to bot's categories if configured
+        if bot_name:
+            bot_cfg = config.get('bots', {}).get(bot_name, {})
+            bot_cats = bot_cfg.get('categories') if bot_cfg else None
+            if bot_cats:
+                allowed = set((bot_cats.get('countries') or []) + (bot_cats.get('regions') or []))
+                active_entities = {k: v for k, v in active_entities.items() if k in allowed}
 
         # Categorize messages by entity
         entity_messages = defaultdict(list)
@@ -146,6 +213,9 @@ async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
             else:
                 individual_entities.append(entity)
 
+        # Collect all message IDs to mark as summarized at the end
+        all_summarized_msg_ids = set()
+
         # ================= Send combined summaries =================
         for group_name, entities in combined_groups.items():
             combined_texts = []
@@ -161,15 +231,18 @@ async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
 
             # Create emoji + header from first entity
             emoji = "📍" if entities[0] in config['categories']['countries'] else "🌍"
-            header_text = f"{emoji} **{group_name.upper()}** ({entity_format})"
+            header_text = active_entities[entities[0]].get("header") or f"{emoji} **{group_name.upper()}** ({entity_format})"
+            # Determine target channel for this bot
+            bot_cfg = config.get('bots', {}).get(bot_name, {}) if bot_name else {}
+            target_chat = bot_cfg.get('target_channel_id') or TARGET_CHANNEL_ID
             await context.bot.send_message(
-                chat_id=TARGET_CHANNEL_ID,
+                chat_id=target_chat,
                 text=f"{header_text}\n{'—'*20}\n\n{summary_part}",
                 parse_mode="Markdown"
             )
-            # Mark all messages in this group as summarized
+            # Collect message IDs from this group
             group_msg_ids = [m['id'] for entity in entities for m in entity_messages[entity]]
-            db.mark_as_summarized(group_msg_ids, schedule_type)
+            all_summarized_msg_ids.update(group_msg_ids)
             logger.info(f"Combined summary sent for group '{group_name}'")
 
         # ================= Send individual summaries =================
@@ -181,47 +254,104 @@ async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
             prompt = get_summary_prompt(texts, entity_format)
             summary_part = openai_client.generate_summary(prompt)
             emoji = "📍" if entity in config['categories']['countries'] else "🌍"
-            header_text = f"{emoji} **{entity.upper()}** ({entity_format})"
+            header_text = active_entities[entity].get("header") or f"{emoji} **{entity.upper()}** ({entity_format})"
             await context.bot.send_message(
-                chat_id=TARGET_CHANNEL_ID,
+                chat_id=target_chat,
                 text=f"{header_text}\n{'—'*20}\n\n{summary_part}",
                 parse_mode="Markdown"
             )
+            # Collect message IDs from this entity
             entity_msg_ids = [m['id'] for m in entity_messages[entity]]
-            db.mark_as_summarized(entity_msg_ids, schedule_type)
+            all_summarized_msg_ids.update(entity_msg_ids)
             logger.info(f"Summary sent for '{entity}' (individual)")
+
+        # Mark all messages as summarized once at the end
+        if all_summarized_msg_ids:
+            db.mark_as_summarized(list(all_summarized_msg_ids), schedule_type)
 
     except Exception as e:
         logger.error(f"Critical error in {schedule_type} summary: {e}", exc_info=True)
 
-async def trigger_summary(application, schedule_type):
-    logger.info(f"APScheduler triggering {schedule_type} summary...")
+async def trigger_summary(application, schedule_type, bot_name=None):
+    logger.info(f"APScheduler triggering {schedule_type} summary for bot={bot_name}...")
     context = CallbackContext(application)
-    context.job = type('obj', (object,), {'data': schedule_type})()
+    context.job = type('obj', (object,), {'data': {'schedule_type': schedule_type, 'bot_name': bot_name}})()
     await generate_and_send_summary(context)
 
 async def schedule_summaries(application):
-    """
-    Production-ready scheduler using APScheduler.
-    """
-    scheduler = AsyncIOScheduler()  
+    global SCHEDULER
+    # If a scheduler already exists, shut it down properly before creating a new one
+    if SCHEDULER:
+        SCHEDULER.shutdown(wait=False)
+        
+    scheduler = AsyncIOScheduler()
+    SCHEDULER = scheduler
 
-    jobs = [
-        # ("hourly", CronTrigger(minute=0)),
-        # ("daily", CronTrigger(hour=0, minute=5)),
-        ("minute", CronTrigger(minute="*")),  # testing
-    ]
+    config = load_config()
 
-    for schedule_type, trigger in jobs:
-        scheduler.add_job(
-            trigger_summary,
-            trigger,
-            args=[application, schedule_type],
-            name=f"{schedule_type}_job"
-        )
+    # Support multiple logical bots; if no 'bots' defined, create a default bot from legacy config
+    bots_cfg = config.get('bots')
+    if not bots_cfg:
+        bots_cfg = {
+            'default': {
+                'enabled': True,
+                'source_channel_ids': config.get('telegram', {}).get('source_channel_ids', SOURCE_CHANNEL_IDs),
+                'target_channel_id': config.get('telegram', {}).get('target_channel_id', TARGET_CHANNEL_ID)
+            }
+        }
+
+    for bot_name, bot in bots_cfg.items():
+        if not bot.get('enabled', True):
+            continue
+
+        for group in ("countries", "regions"):
+            for name, cfg in config["categories"][group].items():
+                if not cfg["enabled"]:
+                    continue
+                # If bot has category restrictions, skip categories not selected for this bot
+                bot_categories = bot.get('categories')
+                if bot_categories and group in bot_categories:
+                    allowed_names = bot_categories.get(group) or []
+                    if allowed_names and name not in allowed_names:
+                        continue
+
+                # 1. Create a copy so we don't mutate the original config
+                trigger_args = cfg["schedule"].copy()
+                
+                # 2. Extract 'type' for your function, then remove it for the trigger
+                summary_type = trigger_args.pop("type", "default") 
+
+                try:
+                    # 3. Now trigger_args only contains cron fields (hour, minute, etc.)
+                    trigger = CronTrigger(**trigger_args)
+
+                    scheduler.add_job(
+                        trigger_summary,
+                        trigger,
+                        args=[application, summary_type, bot_name],
+                        name=f"{bot_name}:{group}:{name}"
+                    )
+                except TypeError as e:
+                    logger.error(f"Failed to schedule {name} for bot {bot_name}: {e}")
 
     scheduler.start()
-    logger.info("APScheduler initialized and running.")
+
+async def scheduler_watcher(application):
+    while True:
+        if os.path.exists("reload.flag"):
+            os.remove("reload.flag")
+            # Reload config values into runtime globals
+            try:
+                cfg = load_config()
+                global SOURCE_CHANNEL_IDs, TARGET_CHANNEL_ID
+                SOURCE_CHANNEL_IDs = cfg.get("telegram", {}).get("source_channel_ids", SOURCE_CHANNEL_IDs)
+                TARGET_CHANNEL_ID = cfg.get("telegram", {}).get("target_channel_id", TARGET_CHANNEL_ID)
+            except Exception:
+                logger.exception("Failed to reload config during watcher")
+
+            await schedule_summaries(application)
+            logger.info("Scheduler and config reloaded from UI")
+        await asyncio.sleep(2)
 
 async def start_summarization(application):
     """
@@ -229,6 +359,8 @@ async def start_summarization(application):
     Start the summary scheduler.
     """
     asyncio.create_task(schedule_summaries(application))
+    asyncio.create_task(scheduler_watcher(application))
+
 
 # ==============================================
 # ================= Main =======================
@@ -238,11 +370,17 @@ def main():
     logger.info("="*60)
     logger.info("Starting Telegram Summarizer Bot")
     logger.info("="*60)
-    logger.info(f"Source Channel: {SOURCE_CHANNEL_ID}")
+    logger.info(f"Source Channels: {SOURCE_CHANNEL_IDs}")
     logger.info(f"Target Channel: {TARGET_CHANNEL_ID}")
     logger.info("="*60)
     
     try:
+        config = load_config()
+
+        if not config["runtime"]["bot_enabled"]:
+            logger.info("Bot globally disabled — skipping execution")
+            return
+        
         # Build application: post_init is what to do after initiliazation
         app = ApplicationBuilder().token(BOT_TOKEN).post_init(start_summarization).build()
         

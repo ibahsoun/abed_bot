@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Rules</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style_rules.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>📊 Admin Panel</h2>
+        <a href="/" id="nav-config">⚙️ Configuration</a>
+        <a href="/prompts" id="nav-prompts">📝 Prompts</a>
+        <a href="/bots" id="nav-bots">🤖 Bots</a>
+        <a href="/rules" id="nav-rules" class="active">📜 Message Rules</a>
+    </div>
+
+    <div class="content">
+        <div id="page-rules">
+            <h1>📜 Message Rules</h1>
+            <div class="section">
+                <h3>Remove Rules</h3>
+                <p style="color:#94a3b8;">Messages matching any of these substrings will be discarded on ingest.</p>
+                <div id="remove-rules-list"></div>
+                <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+                    <input type="text" id="new_remove_rule" placeholder="enter substring to remove" style="flex:1;">
+                    <button onclick="addRemoveRule()">➕ Add</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Replace Rules</h3>
+                <p style="color:#94a3b8;">Find/replace rules applied before saving; original text stored in DB.</p>
+                <div id="replace-rules-list"></div>
+                <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+                    <input type="text" id="new_replace_find" placeholder="find substring" style="width:40%;">
+                    <input type="text" id="new_replace_with" placeholder="replace with" style="width:40%;">
+                    <button onclick="addReplaceRule()">➕ Add</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script src="/static/script_rules.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('page-rules')) {
+                loadRulesPage();
+            }
+        });
+    </script>
+</body>
+</html>
