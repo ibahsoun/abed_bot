@@ -2,6 +2,7 @@
 Telegram bot that generates hourly summaries using OpenAI.
 """
 import os
+import re
 import sys
 
 import asyncio
@@ -9,6 +10,7 @@ from collections import defaultdict
 
 from utils.database import Database
 from utils.openai_client import OpenAIClient
+from utils.gemini_client import GeminiClient
 from utils.prompts import get_summary_prompt
 from utils.helpers import load_config, setup_logging, categorizer
 
@@ -35,12 +37,17 @@ logger = setup_logging(config)
 
 # Initialize components
 db = Database(config["database"]["path"])
-openai_client = OpenAIClient(
-    api_key=config["openai"]["api_key"],
-    model=config["openai"]["model"],
-    max_tokens=config["openai"]["max_tokens"],
-    temperature=config["openai"]["temperature"]
-)
+if not config.get("gemini"):
+    llm_client = OpenAIClient(
+        api_key=config["openai"]["api_key"],
+        model=config["openai"]["model"],
+        max_tokens=config["openai"]["max_tokens"],
+        temperature=config["openai"]["temperature"]
+    )
+else:
+    llm_client = GeminiClient(
+        api_key=config["gemini"]["api_key"],
+        model=config["gemini"].get("model"))
 
 # Telegram settings
 BOT_TOKEN = config["telegram"]["bot_token"]
@@ -99,8 +106,8 @@ async def read_channel_messages(update: Update, context: ContextTypes.DEFAULT_TY
         # Apply Message Rules (remove/replace) before categorization
         original_text = text
         rules = current_cfg.get('rules', {}) or {}
+
         # Remove rules: discard message if any remove keyword matches
-        import re
         for kw in rules.get('remove', []):
             try:
                 if re.search(rf"\b{re.escape(kw)}\b", text, re.IGNORECASE):
@@ -227,7 +234,7 @@ async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
             # Use the format of the first entity in the group
             entity_format = active_entities[entities[0]].get("format", "bullet_points")
             prompt = get_summary_prompt(combined_texts, entity_format)
-            summary_part = openai_client.generate_summary(prompt)
+            summary_part = llm_client.generate_summary(prompt)
 
             # Create emoji + header from first entity
             emoji = "📍" if entities[0] in config['categories']['countries'] else "🌍"
@@ -252,7 +259,7 @@ async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
                 continue
             entity_format = active_entities[entity].get("format", "bullet_points")
             prompt = get_summary_prompt(texts, entity_format)
-            summary_part = openai_client.generate_summary(prompt)
+            summary_part = llm_client.generate_summary(prompt)
             emoji = "📍" if entity in config['categories']['countries'] else "🌍"
             header_text = active_entities[entity].get("header") or f"{emoji} **{entity.upper()}** ({entity_format})"
             await context.bot.send_message(
