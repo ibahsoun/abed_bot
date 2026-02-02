@@ -1,7 +1,40 @@
 /* ----------------- Basic ----------------- */
 body {
     display: block; /* stop flex on body */
+    background-color: #0f172a;
+    color: #e5e7eb;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
 }
+
+html {
+    background-color: #0f172a;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #f1f5f9;
+    margin-top: 0;
+}
+
+label {
+    color: #cbd5e1;
+}
+
+input, textarea, select {
+    background-color: #1e293b;
+    color: #e5e7eb;
+    border: 1px solid #475569;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
 /* ----------------- Sidebar ----------------- */
 .sidebar {
     width: 220px;
@@ -13,6 +46,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    background-color: #020617;
+    border-right: 1px solid #1e293b;
 }
 
 .sidebar h2 {
@@ -32,7 +67,7 @@ body {
 
 .sidebar a.active, .sidebar a:hover {
     background: #2563eb;
-    color: white;
+    color: #1e3a8a;
 }
 
 /* ----------------- Content ----------------- */
@@ -40,6 +75,8 @@ body {
     margin-left: 220px; /* push content aside for sidebar */
     padding: 20px 40px;
     overflow-y: auto;
+    background-color: #0f172a;
+    min-height: 100vh;
 }
 
 /* ----------------- Card & Section ----------------- */

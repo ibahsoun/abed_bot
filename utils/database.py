@@ -28,6 +28,7 @@ class Database:
                 channel_id INTEGER NOT NULL,
                 text TEXT NOT NULL,
                 timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+                summarized_minute BOOLEAN DEFAULT 0,
                 summarized_hourly BOOLEAN DEFAULT 0,
                 summarized_daily BOOLEAN DEFAULT 0,
                 countries TEXT,
@@ -59,6 +60,8 @@ class Database:
             cursor.execute('ALTER TABLE messages ADD COLUMN original_text TEXT')
         if 'replaced_text' not in cols:
             cursor.execute('ALTER TABLE messages ADD COLUMN replaced_text TEXT')
+        if 'summarized_minute' not in cols:
+            cursor.execute('ALTER TABLE messages ADD COLUMN summarized_minute BOOLEAN DEFAULT 0')
         cursor.execute("PRAGMA table_info(summaries)")
         cols2 = [r[1] for r in cursor.fetchall()]
         if 'bot_name' not in cols2:
@@ -78,17 +81,29 @@ class Database:
         return cursor.lastrowid
 
     def get_messages_for_schedule(self, schedule_type: str, bot_name: str = None):
-        column = "summarized_hourly" if schedule_type == "hourly" else "summarized_daily"
+        if schedule_type == "minute":
+            column = "summarized_minute"
+        elif schedule_type == "hourly":
+            column = "summarized_hourly"
+        else:  # daily or other
+            column = "summarized_daily"
+        
         cursor = self.connection.cursor()
         if bot_name:
-            cursor.execute(f"SELECT * FROM messages WHERE {column} = 0 AND (bot_name = ?)", (bot_name,))
+            cursor.execute(f"SELECT * FROM messages WHERE {column} = 0 AND bot_name = ?", (bot_name,))
         else:
             cursor.execute(f"SELECT * FROM messages WHERE {column} = 0")
         return [dict(row) for row in cursor.fetchall()]
 
     def mark_as_summarized(self, message_ids: List[int], schedule_type: str):
         if not message_ids: return
-        column = "summarized_hourly" if schedule_type == "hourly" else "summarized_daily"
+        if schedule_type == "minute":
+            column = "summarized_minute"
+        elif schedule_type == "hourly":
+            column = "summarized_hourly"
+        else:  # daily or other
+            column = "summarized_daily"
+        
         placeholders = ",".join("?" * len(message_ids))
         self.connection.cursor().execute(
             f"UPDATE messages SET {column} = 1 WHERE id IN ({placeholders})",

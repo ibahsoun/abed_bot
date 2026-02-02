@@ -12,7 +12,6 @@
         <h2>📊 Admin Panel</h2>
         <a href="/" id="nav-config">⚙️ Configuration</a>
         <a href="/prompts" id="nav-prompts">📝 Prompts</a>
-        <a href="/bots" id="nav-bots">🤖 Bots</a>
         <a href="/rules" id="nav-rules">📜 Message Rules</a>
     </div>
 
@@ -58,6 +57,29 @@
                 <div id="regions"></div>
             </div>
 
+            <!-- Bots Management -->
+            <!-- <div class="section">
+                <h3>🤖 Manage Bots</h3>
+                <p style="color:#94a3b8; margin-bottom:12px;">Manage logical bot profiles and their categories.</p>
+                <div id="bots"></div>
+                <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+                    <input type="text" id="new_bot_name" placeholder="bot_name (e.g., default)" style="margin-right:8px;">
+                    <button onclick="addBot()">➕ Add Bot</button>
+                </div>
+            </div> -->
+
+        </div>
+    </div>
+
+    <!-- Modal for selecting categories -->
+    <div id="botModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3 id="modal_title">Edit Bot Categories</h3>
+            <div id="modal_body" style="max-height:500px; overflow-y:auto;"></div>
+            <div class="modal-button-group">
+                <button onclick="closeModal()" style="background:#475569;">Cancel</button>
+                <button onclick="saveModalCategories()">Save</button>
+            </div>
         </div>
     </div>
 

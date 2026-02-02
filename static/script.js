@@ -798,19 +798,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (document.getElementById('page-prompts')) {
         loadPromptsPage();
     }
-    if (document.getElementById('page-bots')) {
-        loadBotsPage();
-    }
     if (document.getElementById('page-rules')) {
         loadRulesPage();
     }
 });
 
-async function loadBotsPage() {
-    try {
-        const cfg = await api("/api/config");
-        renderBots(cfg.bots || {});
-    } catch (err) {
-        console.error("Failed to load bots page", err);
-    }
-}
+// Notes on event listeners and page initialization handled above

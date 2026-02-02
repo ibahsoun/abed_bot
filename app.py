@@ -29,10 +29,6 @@ def main_page():
 def prompts_page():
     return FileResponse("static/prompts.html")
 
-@app.get("/bots")
-def bots_page():
-    return FileResponse("static/bots.html")
-
 @app.get("/rules")
 def rules_page():
     return FileResponse("static/message_rules.html")

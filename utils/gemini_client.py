@@ -40,8 +40,6 @@ class GeminiClient:
             logger.debug(f"Sending request to Gemini with prompt length: {len(prompt)}")
 
             full_prompt = f"{SYSTEM_PROMPT}\n\n{prompt}"
-
-            response = self.model.generate_content(full_prompt)
             response = self.client.models.generate_content(
                         model='gemini-2.5-flash',
                         contents={'text': full_prompt})

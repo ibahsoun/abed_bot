@@ -231,6 +231,10 @@ async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
         # Collect all message IDs to mark as summarized at the end
         all_summarized_msg_ids = set()
 
+        # Determine target channel for this bot (used for all summaries)
+        bot_cfg = config.get('bots', {}).get(bot_name, {}) if bot_name else {}
+        target_chat = bot_cfg.get('target_channel_id') or TARGET_CHANNEL_ID
+
         # ================= Send combined summaries =================
         for group_name, entities in combined_groups.items():
             combined_texts = []
@@ -247,9 +251,6 @@ async def generate_and_send_summary(context: ContextTypes.DEFAULT_TYPE):
             # Create emoji + header from first entity
             emoji = "📍" if entities[0] in config['categories']['countries'] else "🌍"
             header_text = active_entities[entities[0]].get("header") or f"{emoji} **{group_name.upper()}** ({entity_format})"
-            # Determine target channel for this bot
-            bot_cfg = config.get('bots', {}).get(bot_name, {}) if bot_name else {}
-            target_chat = bot_cfg.get('target_channel_id') or TARGET_CHANNEL_ID
             await context.bot.send_message(
                 chat_id=target_chat,
                 text=f"{header_text}\n{'—'*20}\n\n{summary_part}",
@@ -302,10 +303,10 @@ async def schedule_summaries(application):
         SCHEDULER.start()
         logger.info(f"[DEBUG] Scheduled jobs: {SCHEDULER.get_jobs()}")
 
-
     config = load_config()
 
     bots_cfg = config.get('bots')
+    logger.info(f"[DEBUG] bots_cfg: {bots_cfg}")
     if not bots_cfg:
         bots_cfg = {
             'default': {
@@ -329,19 +330,36 @@ async def schedule_summaries(application):
                     if allowed_names and name not in allowed_names:
                         continue
 
-                trigger_args = cfg["schedule"].copy()
-                summary_type = trigger_args.pop("type", "default")
+                schedule_config = cfg["schedule"].copy()
+                summary_type = schedule_config.pop("type", "daily")
 
                 try:
-                    trigger = CronTrigger(**trigger_args)
-                    SCHEDULER.add_job(           # <-- fixed: was `scheduler`
+                    # Build appropriate trigger based on schedule type
+                    if summary_type == "minute":
+                        # Run every minute at second 0
+                        trigger = CronTrigger(second=0)
+                    elif summary_type == "hourly":
+                        # Run hourly at the specified minute
+                        minute = schedule_config.get("minute", 0)
+                        trigger = CronTrigger(minute=minute)
+                    elif summary_type == "daily":
+                        # Run daily at specified hour and minute
+                        hour = schedule_config.get("hour", 0)
+                        minute = schedule_config.get("minute", 0)
+                        trigger = CronTrigger(hour=hour, minute=minute)
+                    else:
+                        logger.error(f"Unknown schedule type: {summary_type}")
+                        continue
+
+                    SCHEDULER.add_job(
                         trigger_summary,
                         trigger,
                         args=[application, summary_type, bot_name],
                         name=f"{bot_name}:{group}:{name}"
                     )
-                except TypeError as e:
-                    logger.error(f"Failed to schedule {name} for bot {bot_name}: {e}")   
+                    logger.info(f"Scheduled {summary_type} summary for {bot_name}:{group}:{name}")
+                except Exception as e:
+                    logger.error(f"Failed to schedule {name} for bot {bot_name}: {e}", exc_info=True)   
 
 async def scheduler_watcher(application):
     last_config = None
