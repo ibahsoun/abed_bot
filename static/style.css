@@ -1,21 +1,18 @@
 /* ----------------- Basic ----------------- */
 body {
-    margin: 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #0f172a;
-    color: #e5e7eb;
-    display: flex;
-    height: 100vh;
+    display: block; /* stop flex on body */
 }
-
 /* ----------------- Sidebar ----------------- */
 .sidebar {
     width: 220px;
-    background: #020617;
-    border-right: 1px solid #1e293b;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    padding: 20px;
+    gap: 10px;
 }
 
 .sidebar h2 {
@@ -40,7 +37,7 @@ body {
 
 /* ----------------- Content ----------------- */
 .content {
-    flex-grow: 1;
+    margin-left: 220px; /* push content aside for sidebar */
     padding: 20px 40px;
     overflow-y: auto;
 }

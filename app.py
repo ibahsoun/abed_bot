@@ -1,3 +1,10 @@
+import os
+import sys
+import signal
+import threading
+import subprocess
+
+
 from utils.helpers import *
 from utils.database import Database
 
@@ -5,8 +12,11 @@ from fastapi import FastAPI, Body
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+PID_FILE = "bot.pid"
 db = Database("bot_data.db")
 app = FastAPI(title="Telegram Bot Admin")
+bot_process: subprocess.Popen | None = None
+bot_lock = threading.Lock()  # Prevent race conditions
 
 # Serve static HTML/JS/CSS
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -28,24 +38,66 @@ def rules_page():
     return FileResponse("static/message_rules.html")
 
 # ------------------ API ------------------
-
 @app.get("/api/config")
 def get_config():
     return load_config()
 
 @app.post("/api/bot/enable")
 def enable_bot():
-    cfg = load_config()
-    cfg.setdefault("runtime", {})["bot_enabled"] = True
-    save_config(cfg)
-    return {"status": "enabled"}
+    global bot_process
+
+    with bot_lock:
+        if bot_process and bot_process.poll() is None:
+            return {"status": "Bot already running"}
+
+        try:
+            bot_process = subprocess.Popen(
+                [sys.executable, "main.py"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                bufsize=1,
+                universal_newlines=True
+            )
+
+            threading.Thread(target=stream_logs, args=(bot_process.stdout, "OUT"), daemon=True).start()
+            threading.Thread(target=stream_logs, args=(bot_process.stderr, "OUT"), daemon=True).start()
+
+            return {"status": "Bot started"}
+
+        except Exception as e:
+            bot_process = None
+            return {"status": "error", "message": str(e)}
 
 @app.post("/api/bot/disable")
 def disable_bot():
-    cfg = load_config()
-    cfg.setdefault("runtime", {})["bot_enabled"] = False
-    save_config(cfg)
-    return {"status": "disabled"}
+    global bot_process
+    with bot_lock:
+        if not bot_process or bot_process.poll() is not None:
+            # Save runtime status
+            cfg = load_config()
+            cfg.setdefault("runtime", {})["bot_enabled"] = False
+            save_config(cfg)
+            return {"status": "Bot is not running"}
+
+        try:
+            if os.name == "nt":
+                # Windows
+                bot_process.terminate()
+            else:
+                # Unix/Linux
+                os.killpg(os.getpgid(bot_process.pid), signal.SIGTERM)
+
+            bot_process.wait(timeout=10)
+            bot_process = None
+
+            # Save runtime status
+            cfg = load_config()
+            cfg.setdefault("runtime", {})["bot_enabled"] = False
+            save_config(cfg)
+
+            return {"status": "Bot stopped"}
+        except Exception as e:
+            return {"status": "error", "message": str(e)}
 
 @app.post("/api/category/toggle")
 def toggle_category(
@@ -234,12 +286,10 @@ def update_telegram(data: dict = Body(...)):
         "restart_required": True
     }
 
-
 @app.get("/api/bots")
 def list_bots():
     cfg = load_config()
     return cfg.get('bots', {})
-
 
 @app.post("/api/bot/save")
 def save_bot(data: dict = Body(...)):
@@ -305,7 +355,6 @@ def update_schedule(
     save_config(cfg)
 
     return {"status": "updated", "schedule": sched}
-
 
 # ------------------ Prompts ------------------
 

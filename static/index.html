@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bot Admin Panel</title>
     <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style_rules.css"> <!-- include if used on other pages -->
 </head>
 <body>
     <div class="sidebar">
         <h2>📊 Admin Panel</h2>
-        <a href="/" id="nav-config" class="active">⚙️ Configuration</a>
+        <a href="/" id="nav-config">⚙️ Configuration</a>
         <a href="/prompts" id="nav-prompts">📝 Prompts</a>
         <a href="/bots" id="nav-bots">🤖 Bots</a>
         <a href="/rules" id="nav-rules">📜 Message Rules</a>
@@ -30,19 +31,6 @@
                         </label>
                         <span id="bot_status_text" style="font-size: 14px; font-weight: 500;">Bot Status</span>
                     </div>
-                    <!-- Reload and Refresh buttons removed: autosave/reload handles configuration changes -->
-                </div>
-            </div>
-
-            <!-- Available Prompts Info -->
-            <div class="section">
-                <h3>� Available Prompt Formats</h3>
-                <p style="color: #94a3b8; font-size: 14px; margin-bottom: 10px;">
-                    These formats are available for your categories. Manage them in the 
-                    <a href="/prompts" style="color: #60a5fa;">Prompts page</a>.
-                </p>
-                <div id="available-prompts" style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <!-- Will be populated dynamically -->
                 </div>
             </div>
 
@@ -70,10 +58,19 @@
                 <div id="regions"></div>
             </div>
 
-            <!-- Bots moved to separate page -->
         </div>
     </div>
 
     <script src="/static/script.js"></script>
+    <script>
+        // Highlight active link in sidebar based on current path
+        const path = window.location.pathname;
+        document.querySelectorAll('.sidebar a').forEach(a => {
+            a.classList.remove('active');
+            if(a.getAttribute('href') === path) {
+                a.classList.add('active');
+            }
+        });
+    </script>
 </body>
 </html>

@@ -74,9 +74,9 @@ async def read_channel_messages(update: Update, context: ContextTypes.DEFAULT_TY
         
         # Load latest config and respect runtime toggle and channel settings
         current_cfg = load_config()
-        if not current_cfg.get("runtime", {}).get("bot_enabled", True):
-            logger.debug("Bot disabled in runtime config — skipping message processing")
-            return
+        # if not current_cfg.get("runtime", {}).get("bot_enabled", True):
+        #     logger.debug("Bot disabled in runtime config — skipping message processing")
+        #     return
 
         # Determine matching bot profiles for this incoming channel
         bots_cfg = current_cfg.get('bots')
@@ -133,6 +133,14 @@ async def read_channel_messages(update: Update, context: ContextTypes.DEFAULT_TY
 
         # Categorization should use the replaced text (so summaries reflect replacements)
         countries, regions, keywords = categorizer(replaced_text)
+
+        # ===== TEMP DEBUG =====
+        # logger.info(f"[DEBUG] matching_bots: {matching_bots}")
+        # logger.info(f"[DEBUG] extracted text: {text[:100]}")
+        # logger.info(f"[DEBUG] rules: {rules}")
+        # logger.info(f"[DEBUG] replaced_text: {replaced_text[:100]}")
+        # logger.info(f"[DEBUG] categorizer result — countries: {countries}, regions: {regions}, keywords: {keywords}")
+        # ===== END DEBUG =====
 
         # Save to database once per matching bot (so each bot has its own message rows)
         for bot_name in matching_bots:
@@ -287,16 +295,16 @@ async def trigger_summary(application, schedule_type, bot_name=None):
 
 async def schedule_summaries(application):
     global SCHEDULER
-    # If a scheduler already exists, shut it down properly before creating a new one
-    if SCHEDULER:
-        SCHEDULER.shutdown(wait=False)
-        
-    scheduler = AsyncIOScheduler()
-    SCHEDULER = scheduler
+    if SCHEDULER and SCHEDULER.running:
+        SCHEDULER.remove_all_jobs()
+    else:
+        SCHEDULER = AsyncIOScheduler()
+        SCHEDULER.start()
+        logger.info(f"[DEBUG] Scheduled jobs: {SCHEDULER.get_jobs()}")
+
 
     config = load_config()
 
-    # Support multiple logical bots; if no 'bots' defined, create a default bot from legacy config
     bots_cfg = config.get('bots')
     if not bots_cfg:
         bots_cfg = {
@@ -315,49 +323,44 @@ async def schedule_summaries(application):
             for name, cfg in config["categories"][group].items():
                 if not cfg["enabled"]:
                     continue
-                # If bot has category restrictions, skip categories not selected for this bot
                 bot_categories = bot.get('categories')
                 if bot_categories and group in bot_categories:
                     allowed_names = bot_categories.get(group) or []
                     if allowed_names and name not in allowed_names:
                         continue
 
-                # 1. Create a copy so we don't mutate the original config
                 trigger_args = cfg["schedule"].copy()
-                
-                # 2. Extract 'type' for your function, then remove it for the trigger
-                summary_type = trigger_args.pop("type", "default") 
+                summary_type = trigger_args.pop("type", "default")
 
                 try:
-                    # 3. Now trigger_args only contains cron fields (hour, minute, etc.)
                     trigger = CronTrigger(**trigger_args)
-
-                    scheduler.add_job(
+                    SCHEDULER.add_job(           # <-- fixed: was `scheduler`
                         trigger_summary,
                         trigger,
                         args=[application, summary_type, bot_name],
                         name=f"{bot_name}:{group}:{name}"
                     )
                 except TypeError as e:
-                    logger.error(f"Failed to schedule {name} for bot {bot_name}: {e}")
-
-    scheduler.start()
+                    logger.error(f"Failed to schedule {name} for bot {bot_name}: {e}")   
 
 async def scheduler_watcher(application):
+    last_config = None
     while True:
-        if os.path.exists("reload.flag"):
-            os.remove("reload.flag")
-            # Reload config values into runtime globals
-            try:
-                cfg = load_config()
-                global SOURCE_CHANNEL_IDs, TARGET_CHANNEL_ID
-                SOURCE_CHANNEL_IDs = cfg.get("telegram", {}).get("source_channel_ids", SOURCE_CHANNEL_IDs)
-                TARGET_CHANNEL_ID = cfg.get("telegram", {}).get("target_channel_id", TARGET_CHANNEL_ID)
-            except Exception:
-                logger.exception("Failed to reload config during watcher")
+        try:
+            cfg = load_config()
+            global SOURCE_CHANNEL_IDs, TARGET_CHANNEL_ID
+            SOURCE_CHANNEL_IDs = cfg.get("telegram", {}).get("source_channel_ids", SOURCE_CHANNEL_IDs)
+            TARGET_CHANNEL_ID = cfg.get("telegram", {}).get("target_channel_id", TARGET_CHANNEL_ID)
 
-            await schedule_summaries(application)
-            logger.info("Scheduler and config reloaded from UI")
+            # Only rebuild the scheduler if config actually changed
+            if cfg != last_config:
+                await schedule_summaries(application)
+                last_config = cfg
+                logger.info("Scheduler rebuilt — config change detected")
+            
+        except Exception:
+            logger.exception("Failed to reload config during watcher")
+
         await asyncio.sleep(2)
 
 async def start_summarization(application):
@@ -365,14 +368,14 @@ async def start_summarization(application):
     Called after the application is initialized.
     Start the summary scheduler.
     """
-    asyncio.create_task(schedule_summaries(application))
+    # asyncio.create_task(schedule_summaries(application))
     asyncio.create_task(scheduler_watcher(application))
 
 
 # ==============================================
 # ================= Main =======================
 # ==============================================
-def main():
+def start_summarizer_bot():
     """Main entry point for the bot."""
     logger.info("="*60)
     logger.info("Starting Telegram Summarizer Bot")
@@ -382,12 +385,6 @@ def main():
     logger.info("="*60)
     
     try:
-        config = load_config()
-
-        if not config["runtime"]["bot_enabled"]:
-            logger.info("Bot globally disabled — skipping execution")
-            return
-        
         # Build application: post_init is what to do after initiliazation
         app = ApplicationBuilder().token(BOT_TOKEN).post_init(start_summarization).build()
         
@@ -409,4 +406,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    start_summarizer_bot()

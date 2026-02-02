@@ -62,6 +62,11 @@ def setup_logging(config):
     
     return logger
 
+def stream_logs(pipe, pipe_name):
+    for line in iter(pipe.readline, ''):
+        print(f"[BOT {pipe_name}] {line}", end='')
+    pipe.close()
+
 # ==================== Categorizer ====================
 def categorizer(text):
     with open('config.yaml', 'r', encoding="utf-8") as f:

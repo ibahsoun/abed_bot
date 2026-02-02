@@ -201,7 +201,7 @@ async function saveModalCategories() {
 async function addBot() {
     const name = document.getElementById('new_bot_name').value.trim();
     if (!name) { alert('Enter a bot name'); return; }
-    const payload = { name, enabled: true, source_channel_ids: [], target_channel_id: null };
+    const payload = { name, enabled: false, source_channel_ids: [], target_channel_id: null };
     const res = await api('/api/bot/save', payload);
     if (res.status === 'updated') { document.getElementById('new_bot_name').value = ''; await loadConfig(); }
     else alert('Failed to add bot');
