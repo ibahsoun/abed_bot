@@ -12,7 +12,7 @@ from utils.database import Database
 from utils.openai_client import OpenAIClient
 from utils.gemini_client import GeminiClient
 from utils.prompts import get_summary_prompt
-from utils.helpers import load_config, setup_logging, categorizer
+from utils.helpers import load_config, get_database_config, setup_logging, categorizer
 
 from apscheduler.triggers.cron import CronTrigger
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -35,8 +35,8 @@ if sys.platform == 'win32':
 config = load_config()
 logger = setup_logging(config)
 
-# Initialize components
-db = Database(config["database"]["path"])
+# Initialize components (DATABASE_URL env overrides config.yaml)
+db = Database(get_database_config())
 if not config.get("gemini"):
     llm_client = OpenAIClient(
         api_key=config["openai"]["api_key"],

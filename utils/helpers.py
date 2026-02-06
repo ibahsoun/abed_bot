@@ -1,10 +1,13 @@
+import os
 import re
 import yaml
 import logging
 from logging.handlers import RotatingFileHandler
 
-CONFIG_FILE = "config.yaml"
-PROMPTS_FILE = "prompts.yaml"
+# Paths relative to project root (directory containing app.py / main.py)
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG_FILE = os.path.join(_ROOT, "config.yaml")
+PROMPTS_FILE = os.path.join(_ROOT, "prompts.yaml")
 # ==================== Configuration ====================
 def load_config():
     """Load configuration from YAML file."""
@@ -14,6 +17,15 @@ def load_config():
 def save_config(cfg):
     with open(CONFIG_FILE, "w", encoding="utf-8") as f:
         yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False)
+
+
+def get_database_config():
+    """Database config: use DATABASE_URL env if set, else config.yaml database section."""
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if url:
+        return {"url": url}
+    cfg = load_config()
+    return cfg.get("database", {"path": "bot_data.db"})
 
 def load_prompts():
     try:

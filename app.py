@@ -5,7 +5,7 @@ import threading
 import subprocess
 
 
-from utils.helpers import *
+from utils.helpers import load_config, save_config, get_database_config, load_prompts, save_prompts, stream_logs
 from utils.database import Database
 
 from fastapi import FastAPI, Body
@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 PID_FILE = "bot.pid"
-db = Database("bot_data.db")
+db = Database(get_database_config())
 app = FastAPI(title="Telegram Bot Admin")
 bot_process: subprocess.Popen | None = None
 bot_lock = threading.Lock()  # Prevent race conditions
@@ -32,6 +32,23 @@ def prompts_page():
 @app.get("/rules")
 def rules_page():
     return FileResponse("static/message_rules.html")
+
+@app.get("/data")
+def data_page():
+    return FileResponse("static/data.html")
+
+# ------------------ API ------------------
+@app.get("/api/data/counts")
+def api_data_counts():
+    return db.get_counts()
+
+@app.get("/api/messages")
+def api_messages(limit: int = 100, offset: int = 0):
+    return db.get_recent_messages(limit=limit, offset=offset)
+
+@app.get("/api/summaries")
+def api_summaries(limit: int = 100, offset: int = 0):
+    return db.get_recent_summaries(limit=limit, offset=offset)
 
 # ------------------ API ------------------
 @app.get("/api/config")
@@ -264,6 +281,7 @@ def update_telegram(data: dict = Body(...)):
     """Update telegram channel IDs from JSON body.
 
     Expects: { "source_channel_ids": [...], "target_channel_id": -100... }
+    Also syncs to bots.default_bot so channel matching uses the same list.
     """
     cfg = load_config()
 
@@ -273,9 +291,19 @@ def update_telegram(data: dict = Body(...)):
     if source_ids is None or target_id is None:
         return {"status": "error", "message": "Missing source_channel_ids or target_channel_id"}
 
-    # Ensure we store the list under the plural key
+    # Normalize target: channels must be negative in Telegram API
+    target_id = int(target_id)
+    if target_id > 0 and target_id > 1000000000:
+        target_id = -target_id
+
     cfg.setdefault("telegram", {})["source_channel_ids"] = source_ids
     cfg["telegram"]["target_channel_id"] = target_id
+
+    # Sync to default_bot so message matching uses the same source/target
+    if "bots" in cfg and "default_bot" in cfg["bots"]:
+        cfg["bots"]["default_bot"]["source_channel_ids"] = source_ids
+        cfg["bots"]["default_bot"]["target_channel_id"] = target_id
+
     save_config(cfg)
     return {
         "status": "updated",

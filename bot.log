@@ -1,0 +1,389 @@
+2026-02-05 22:25:21 | INFO | utils.gemini_client | Gemini client initialized with model: gemini-2.5-flash
+2026-02-05 22:25:21 | INFO | root | ============================================================
+2026-02-05 22:25:21 | INFO | root | Starting Telegram Summarizer Bot
+2026-02-05 22:25:21 | INFO | root | ============================================================
+2026-02-05 22:25:21 | INFO | root | Source Channels: [-1003349881092, -1003809198718]
+2026-02-05 22:25:21 | INFO | root | Target Channel: -1003585684447
+2026-02-05 22:25:21 | INFO | root | ============================================================
+2026-02-05 22:25:21 | INFO | root | Bot is running... Press Ctrl+C to stop
+2026-02-05 22:25:21 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getMe "HTTP/1.1 200 OK"
+2026-02-05 22:25:21 | INFO | apscheduler.scheduler | Scheduler started
+2026-02-05 22:25:21 | INFO | root | [DEBUG] Scheduled jobs: []
+2026-02-05 22:25:21 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:25:21 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:25:21 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:25:21 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:25:21 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:25:21 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:25:21 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/deleteWebhook "HTTP/1.1 200 OK"
+2026-02-05 22:25:21 | INFO | apscheduler.scheduler | Scheduler started
+2026-02-05 22:25:21 | INFO | telegram.ext.Application | Application started
+2026-02-05 22:25:32 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:25:42 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:25:52 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:26:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:27:00 EET)" (scheduled at 2026-02-05 22:26:00+02:00)
+2026-02-05 22:26:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:26:00 | ERROR | root | Critical error in minute summary: operator does not exist: boolean = integer
+LINE 1: SELECT * FROM messages WHERE summarized_minute = 0 AND bot_n...
+                                                       ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+Traceback (most recent call last):
+  File "/Users/dev_lap05/abed-repo/InfoRoot-Bots/main.py", line 183, in generate_and_send_summary
+    messages = db.get_messages_for_schedule(schedule_type, bot_name)
+  File "/Users/dev_lap05/abed-repo/InfoRoot-Bots/utils/database.py", line 195, in get_messages_for_schedule
+    c.execute(f"SELECT * FROM messages WHERE {column} = 0 AND bot_name = {ph}", (bot_name,))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dev_lap05/abed-repo/InfoRoot-Bots/.venv/lib/python3.14/site-packages/psycopg2/extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: boolean = integer
+LINE 1: SELECT * FROM messages WHERE summarized_minute = 0 AND bot_n...
+                                                       ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2026-02-05 22:26:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:27:00 EET)" executed successfully
+2026-02-05 22:26:02 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:26:12 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:26:22 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:26:32 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:26:42 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:26:53 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:26:58 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:26:58 | INFO | telegram.ext.Application | Application is stopping. This might take a moment.
+2026-02-05 22:26:58 | INFO | apscheduler.scheduler | Scheduler has been shut down
+2026-02-05 22:26:58 | INFO | telegram.ext.Application | Application.stop() complete
+2026-02-05 22:26:58 | INFO | root | Bot shutdown complete
+2026-02-05 22:26:58 | ERROR | asyncio | Task was destroyed but it is pending!
+task: <Task pending name='Task-5' coro=<scheduler_watcher() running at /Users/dev_lap05/abed-repo/InfoRoot-Bots/main.py:382> wait_for=<Future pending cb=[Task.task_wakeup()]>>
+2026-02-05 22:27:07 | INFO | utils.gemini_client | Gemini client initialized with model: gemini-2.5-flash
+2026-02-05 22:27:07 | INFO | root | ============================================================
+2026-02-05 22:27:07 | INFO | root | Starting Telegram Summarizer Bot
+2026-02-05 22:27:07 | INFO | root | ============================================================
+2026-02-05 22:27:07 | INFO | root | Source Channels: [-1003349881092, -1003809198718]
+2026-02-05 22:27:07 | INFO | root | Target Channel: -1003585684447
+2026-02-05 22:27:07 | INFO | root | ============================================================
+2026-02-05 22:27:07 | INFO | root | Bot is running... Press Ctrl+C to stop
+2026-02-05 22:27:08 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getMe "HTTP/1.1 200 OK"
+2026-02-05 22:27:08 | INFO | apscheduler.scheduler | Scheduler started
+2026-02-05 22:27:08 | INFO | root | [DEBUG] Scheduled jobs: []
+2026-02-05 22:27:08 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:27:08 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:27:08 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:27:08 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:27:08 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:27:08 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:27:08 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/deleteWebhook "HTTP/1.1 200 OK"
+2026-02-05 22:27:08 | INFO | apscheduler.scheduler | Scheduler started
+2026-02-05 22:27:08 | INFO | telegram.ext.Application | Application started
+2026-02-05 22:27:18 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:27:28 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:27:38 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:27:48 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:27:58 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:28:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:29:00 EET)" (scheduled at 2026-02-05 22:28:00+02:00)
+2026-02-05 22:28:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:28:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:28:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:29:00 EET)" executed successfully
+2026-02-05 22:28:08 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:28:19 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:28:29 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:28:39 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:28:49 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:28:59 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:29:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:30:00 EET)" (scheduled at 2026-02-05 22:29:00+02:00)
+2026-02-05 22:29:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:29:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:29:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:30:00 EET)" executed successfully
+2026-02-05 22:29:09 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:29:19 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:29:29 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:29:39 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:29:49 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:29:59 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:30:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:31:00 EET)" (scheduled at 2026-02-05 22:30:00+02:00)
+2026-02-05 22:30:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:30:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:30:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:31:00 EET)" executed successfully
+2026-02-05 22:30:09 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:30:20 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:30:30 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:30:40 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:30:50 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:31:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:32:00 EET)" (scheduled at 2026-02-05 22:31:00+02:00)
+2026-02-05 22:31:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:31:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:31:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:32:00 EET)" executed successfully
+2026-02-05 22:31:00 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:31:10 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:31:20 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:31:30 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:31:40 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:31:50 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:32:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:33:00 EET)" (scheduled at 2026-02-05 22:32:00+02:00)
+2026-02-05 22:32:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:32:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:32:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:33:00 EET)" executed successfully
+2026-02-05 22:32:00 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:32:10 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:32:21 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:32:31 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:32:41 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:32:51 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:33:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:34:00 EET)" (scheduled at 2026-02-05 22:33:00+02:00)
+2026-02-05 22:33:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:33:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:33:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:34:00 EET)" executed successfully
+2026-02-05 22:33:01 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:33:11 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:33:21 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:33:31 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:33:41 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:33:51 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:34:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:35:00 EET)" (scheduled at 2026-02-05 22:34:00+02:00)
+2026-02-05 22:34:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:34:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:34:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:35:00 EET)" executed successfully
+2026-02-05 22:34:02 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:34:12 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:34:22 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:34:29 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:34:29 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:34:29 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:34:29 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:34:29 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:34:29 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:34:32 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:34:42 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:34:52 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:35:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:36:00 EET)" (scheduled at 2026-02-05 22:35:00+02:00)
+2026-02-05 22:35:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:35:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:35:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:36:00 EET)" executed successfully
+2026-02-05 22:35:02 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:35:12 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:35:22 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:35:32 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:35:43 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:35:53 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:36:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:37:00 EET)" (scheduled at 2026-02-05 22:36:00+02:00)
+2026-02-05 22:36:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:36:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:36:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:37:00 EET)" executed successfully
+2026-02-05 22:36:03 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:36:13 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:36:23 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:36:33 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:36:43 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:36:53 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:37:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:38:00 EET)" (scheduled at 2026-02-05 22:37:00+02:00)
+2026-02-05 22:37:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:37:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:37:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:38:00 EET)" executed successfully
+2026-02-05 22:37:03 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:37:13 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:37:23 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:37:33 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:37:43 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:37:54 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:38:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:39:00 EET)" (scheduled at 2026-02-05 22:38:00+02:00)
+2026-02-05 22:38:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:38:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:38:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:39:00 EET)" executed successfully
+2026-02-05 22:38:04 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:38:14 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:38:24 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:38:34 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:38:44 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:38:54 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:39:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:40:00 EET)" (scheduled at 2026-02-05 22:39:00+02:00)
+2026-02-05 22:39:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:39:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:39:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:40:00 EET)" executed successfully
+2026-02-05 22:39:04 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:39:14 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:39:24 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:39:34 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:39:45 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:39:55 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:40:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:41:00 EET)" (scheduled at 2026-02-05 22:40:00+02:00)
+2026-02-05 22:40:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:40:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:40:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:41:00 EET)" executed successfully
+2026-02-05 22:40:05 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:40:30 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:40:40 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:40:50 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:41:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:42:00 EET)" (scheduled at 2026-02-05 22:41:00+02:00)
+2026-02-05 22:41:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:41:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:41:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:42:00 EET)" executed successfully
+2026-02-05 22:41:00 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:41:10 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:41:20 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:41:45 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:41:45 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:41:45 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:41:45 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:41:45 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:41:45 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:41:46 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:41:50 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8203436442:AAGiu3vDmTgwj64U_4SVQbMa658a2KSa-MY/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:41:50 | INFO | telegram.ext.Application | Application is stopping. This might take a moment.
+2026-02-05 22:41:50 | INFO | apscheduler.scheduler | Scheduler has been shut down
+2026-02-05 22:41:50 | INFO | telegram.ext.Application | Application.stop() complete
+2026-02-05 22:41:50 | INFO | root | Bot shutdown complete
+2026-02-05 22:41:50 | ERROR | asyncio | Task was destroyed but it is pending!
+task: <Task pending name='Task-5' coro=<scheduler_watcher() running at /Users/dev_lap05/abed-repo/InfoRoot-Bots/main.py:382> wait_for=<Future pending cb=[Task.task_wakeup()]>>
+2026-02-05 22:42:30 | INFO | utils.gemini_client | Gemini client initialized with model: gemini-2.5-flash
+2026-02-05 22:42:30 | INFO | root | ============================================================
+2026-02-05 22:42:30 | INFO | root | Starting Telegram Summarizer Bot
+2026-02-05 22:42:30 | INFO | root | ============================================================
+2026-02-05 22:42:30 | INFO | root | Source Channels: [-1003349881092, -1003809198718, -1003318843173]
+2026-02-05 22:42:30 | INFO | root | Target Channel: 1003318843173
+2026-02-05 22:42:30 | INFO | root | ============================================================
+2026-02-05 22:42:30 | INFO | root | Bot is running... Press Ctrl+C to stop
+2026-02-05 22:42:30 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getMe "HTTP/1.1 200 OK"
+2026-02-05 22:42:30 | INFO | apscheduler.scheduler | Scheduler started
+2026-02-05 22:42:30 | INFO | root | [DEBUG] Scheduled jobs: []
+2026-02-05 22:42:31 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:42:31 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:42:31 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:42:31 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:42:31 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:42:31 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:42:31 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/deleteWebhook "HTTP/1.1 200 OK"
+2026-02-05 22:42:31 | INFO | apscheduler.scheduler | Scheduler started
+2026-02-05 22:42:31 | INFO | telegram.ext.Application | Application started
+2026-02-05 22:42:41 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:43:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:44:00 EET)" (scheduled at 2026-02-05 22:43:00+02:00)
+2026-02-05 22:43:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:43:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:43:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:44:00 EET)" executed successfully
+2026-02-05 22:43:06 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:43:11 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:43:11 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:43:11 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:43:11 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:43:11 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:43:11 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:43:11 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:43:11 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:43:11 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:43:21 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:43:31 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:43:41 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:43:51 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:44:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:45:00 EET)" (scheduled at 2026-02-05 22:44:00+02:00)
+2026-02-05 22:44:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:44:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:44:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:45:00 EET)" executed successfully
+2026-02-05 22:44:02 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:44:12 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:44:22 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:44:32 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:44:42 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:44:52 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:45:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:46:00 EET)" (scheduled at 2026-02-05 22:45:00+02:00)
+2026-02-05 22:45:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:45:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:45:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:46:00 EET)" executed successfully
+2026-02-05 22:45:02 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:45:12 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:45:22 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:45:32 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:45:42 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:45:44 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718, -1003318843173], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:45:44 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:45:44 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:45:44 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:45:44 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:45:44 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:45:46 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718, -1003318843173], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:45:46 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:45:46 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:45:46 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:45:46 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:45:46 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:45:52 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:46:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:47:00 EET)" (scheduled at 2026-02-05 22:46:00+02:00)
+2026-02-05 22:46:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:46:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:46:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:47:00 EET)" executed successfully
+2026-02-05 22:46:03 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:46:13 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:46:23 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:46:33 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:46:43 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:46:53 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:47:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:48:00 EET)" (scheduled at 2026-02-05 22:47:00+02:00)
+2026-02-05 22:47:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:47:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:47:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:48:00 EET)" executed successfully
+2026-02-05 22:47:03 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:47:09 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:47:09 | INFO | telegram.ext.Application | Application is stopping. This might take a moment.
+2026-02-05 22:47:09 | INFO | apscheduler.scheduler | Scheduler has been shut down
+2026-02-05 22:47:09 | INFO | telegram.ext.Application | Application.stop() complete
+2026-02-05 22:47:09 | INFO | root | Bot shutdown complete
+2026-02-05 22:47:09 | ERROR | asyncio | Task was destroyed but it is pending!
+task: <Task pending name='Task-5' coro=<scheduler_watcher() running at /Users/dev_lap05/abed-repo/InfoRoot-Bots/main.py:382> wait_for=<Future pending cb=[Task.task_wakeup()]>>
+2026-02-05 22:47:18 | INFO | utils.gemini_client | Gemini client initialized with model: gemini-2.5-flash
+2026-02-05 22:47:18 | INFO | root | ============================================================
+2026-02-05 22:47:18 | INFO | root | Starting Telegram Summarizer Bot
+2026-02-05 22:47:18 | INFO | root | ============================================================
+2026-02-05 22:47:18 | INFO | root | Source Channels: [-1003349881092, -1003809198718, -1003318843173]
+2026-02-05 22:47:18 | INFO | root | Target Channel: -1003318843173
+2026-02-05 22:47:18 | INFO | root | ============================================================
+2026-02-05 22:47:18 | INFO | root | Bot is running... Press Ctrl+C to stop
+2026-02-05 22:47:18 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getMe "HTTP/1.1 200 OK"
+2026-02-05 22:47:18 | INFO | apscheduler.scheduler | Scheduler started
+2026-02-05 22:47:18 | INFO | root | [DEBUG] Scheduled jobs: []
+2026-02-05 22:47:18 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718, -1003318843173], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:47:18 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:47:18 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:47:18 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:47:18 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:47:18 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:47:18 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/deleteWebhook "HTTP/1.1 200 OK"
+2026-02-05 22:47:18 | INFO | apscheduler.scheduler | Scheduler started
+2026-02-05 22:47:18 | INFO | telegram.ext.Application | Application started
+2026-02-05 22:47:28 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:47:39 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:47:43 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:47:43 | INFO | root | Received post from Channel ID: -1003318843173 (imad_news)
+2026-02-05 22:47:43 | INFO | root | [INFO] Message saved to DB for bot 'default_bot' (ID: 1)
+2026-02-05 22:47:53 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:48:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:49:00 EET)" (scheduled at 2026-02-05 22:48:00+02:00)
+2026-02-05 22:48:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:48:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:48:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:49:00 EET)" executed successfully
+2026-02-05 22:48:03 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:48:13 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:48:24 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:48:31 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718, -1003318843173], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:48:31 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:48:31 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:48:31 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:48:31 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:48:31 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:48:34 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:48:43 | INFO | root | [DEBUG] bots_cfg: {'default_bot': {'enabled': True, 'source_channel_ids': [-1003349881092, -1003809198718, -1003318843173], 'target_channel_id': -1003585684447, 'categories': {'countries': ['lebanon', 'iran', 'palestine', 'usa', 'occupation'], 'regions': ['mena', 'gulf', 'nato', 'brics']}}}
+2026-02-05 22:48:43 | INFO | apscheduler.scheduler | Added job "default_bot:countries:lebanon" to job store "default"
+2026-02-05 22:48:43 | INFO | root | Scheduled minute summary for default_bot:countries:lebanon
+2026-02-05 22:48:43 | INFO | apscheduler.scheduler | Added job "default_bot:countries:iran" to job store "default"
+2026-02-05 22:48:43 | INFO | root | Scheduled daily summary for default_bot:countries:iran
+2026-02-05 22:48:43 | INFO | root | Scheduler rebuilt — config change detected
+2026-02-05 22:48:44 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:48:54 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:49:00 | INFO | apscheduler.executors.default | Running job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:50:00 EET)" (scheduled at 2026-02-05 22:49:00+02:00)
+2026-02-05 22:49:00 | INFO | root | APScheduler triggering minute summary for bot=default_bot...
+2026-02-05 22:49:00 | INFO | root | No messages to summarize for minute (bot=default_bot)
+2026-02-05 22:49:00 | INFO | apscheduler.executors.default | Job "default_bot:countries:lebanon (trigger: cron[second='0'], next run at: 2026-02-05 22:50:00 EET)" executed successfully
+2026-02-05 22:49:04 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:49:10 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8207438718:AAHo1R_JSHowGK_8t9pkEmQ-UByiWTMvW1g/getUpdates "HTTP/1.1 200 OK"
+2026-02-05 22:49:10 | INFO | telegram.ext.Application | Application is stopping. This might take a moment.
+2026-02-05 22:49:10 | INFO | apscheduler.scheduler | Scheduler has been shut down
+2026-02-05 22:49:10 | INFO | telegram.ext.Application | Application.stop() complete
+2026-02-05 22:49:10 | INFO | root | Bot shutdown complete
+2026-02-05 22:49:10 | ERROR | asyncio | Task was destroyed but it is pending!
+task: <Task pending name='Task-5' coro=<scheduler_watcher() running at /Users/dev_lap05/abed-repo/InfoRoot-Bots/main.py:382> wait_for=<Future pending cb=[Task.task_wakeup()]>>
